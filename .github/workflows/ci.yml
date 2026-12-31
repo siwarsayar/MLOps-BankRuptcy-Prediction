@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop, "projet-*"]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  tests-et-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v5
+
+      - name: Installer Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Installer les dependances
+        run: pip install -r requirements-dev.txt
+
+      - name: Entrainer le modele
+        run: python -m ci.entrainer_ci
+        env:
+          VERSION_CI: ${{ github.sha }}
+
+      - name: Lancer les tests
+        run: python -m pytest -v
+
+      - name: Construire l'image Docker
+        run: docker build -f docker/Dockerfile -t faillite-api:${{ github.sha }} .
+
+      - name: Verifier que l'API repond depuis le conteneur
+        run: |
+          docker run -d --name api faillite-api:${{ github.sha }}
+          docker exec -i api python - < ci/verifier_conteneur.py
+
+      - name: Journaux du conteneur en cas d'echec
+        if: failure()
+        run: docker logs api || true
