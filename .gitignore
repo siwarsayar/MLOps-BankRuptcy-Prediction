@@ -1,0 +1,24 @@
+# Environnements et caches
+venv/
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# MLflow : suivi local, jamais dans Git
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Donnees brutes : retelechargees par data/prepare_data.py
+data/raw/
+
+# Modele exporte : reconstruit par ci/entrainer_ci.py ou registry/exporter_modele.py
+api/model/*
+!api/model/.gitkeep
+
+# Secrets
+.env
+*.pem
+*.key
+resultats-tests.xml
