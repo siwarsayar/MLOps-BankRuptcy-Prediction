@@ -1,7 +1,7 @@
 # Prédire la faillite d'une entreprise à un an
 
 Projet MLOps, École Polytechnique de Sousse, 2026-2027.
-Réalisé par **[Votre nom]** (projet individuel)
+Réalisé par **Sayar Siwar** (projet individuel)
 
 À partir des derniers comptes annuels d'une entreprise cotée, l'API renvoie sa
 probabilité de faillite au cours de l'exercice suivant et une alerte si elle fait
