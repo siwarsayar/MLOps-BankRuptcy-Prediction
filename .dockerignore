@@ -1,0 +1,5 @@
+# L'image n'a besoin que de requirements.txt et de api/
+*
+!requirements.txt
+!api/
+api/**/__pycache__

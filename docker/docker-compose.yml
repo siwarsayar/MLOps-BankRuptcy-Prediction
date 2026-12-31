@@ -1,0 +1,20 @@
+# docker compose -f docker/docker-compose.yml up --build
+# API : http://localhost:8000/docs   |   MLflow : http://localhost:5000
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: faillite-api
+    ports: ["8000:8000"]
+
+  mlflow:
+    image: python:3.13-slim
+    working_dir: /suivi
+    # Le premier demarrage installe MLflow : compter une a deux minutes
+    command: >
+      sh -c "pip install --quiet mlflow==3.19.0 &&
+             mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////suivi/mlflow.db"
+    volumes:
+      - ../mlflow.db:/suivi/mlflow.db
+    ports: ["5000:5000"]
